@@ -8,6 +8,8 @@ A Django 6.1 REST API that takes a start and finish anywhere in the USA and retu
 
 using **one** call to a free routing API per trip (zero for repeated trips).
 
+**Video walkthrough (Loom):** https://www.loom.com/share/b51a21ee1df4462485d3c23915e1c8ab
+
 **Live demo:** https://fuel-route-planner-psi.vercel.app · [Swagger docs](https://fuel-route-planner-psi.vercel.app/api/docs/) · [Try NYC → LA](https://fuel-route-planner-psi.vercel.app/api/v1/route-plan/?start=New%20York,%20NY&finish=Los%20Angeles,%20CA)
 
 ![Map of a New York → Los Angeles plan](docs/screenshot.png)
