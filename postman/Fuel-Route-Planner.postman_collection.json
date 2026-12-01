@@ -1,0 +1,161 @@
+{
+  "info": {
+    "_postman_id": "6d3c1c1e-1f6e-4c4b-9f1e-2f7d8d1a0b11",
+    "name": "Fuel Route Planner API",
+    "description": "Plan a route between two US locations and get cost-optimal fuel stops (500 mi range, 10 MPG).\n\nSet `baseUrl` (default http://127.0.0.1:8000). Every plan response renders an interactive map in the **Visualize** tab.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "tripId", "value": "" }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "let data = null;",
+          "try { data = pm.response.json(); } catch (e) {}",
+          "if (data && data.trip_id) { pm.collectionVariables.set('tripId', data.trip_id); }",
+          "if (data && data.route && data.fuel_stops) {",
+          "  pm.test('returns route geometry, fuel stops and total cost', () => {",
+          "    pm.expect(data.route.geometry.coordinates.length).to.be.above(1);",
+          "    pm.expect(data.fuel_summary.total_fuel_cost).to.be.a('number');",
+          "  });",
+          "  pm.test('at most one routing API call', () => {",
+          "    const routing = (data.meta.external_calls || []).filter(c => c.service === 'osrm');",
+          "    pm.expect(routing.length).to.be.at.most(1);",
+          "  });",
+          "  const template = `",
+          "  <link rel=\"stylesheet\" href=\"https://unpkg.com/leaflet@1.9.4/dist/leaflet.css\"/>",
+          "  <script src=\"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js\"></script>",
+          "  <style>body{font-family:system-ui,sans-serif;margin:0} .bar{padding:10px 14px;background:#1d4ed8;color:#fff} .bar b{font-size:20px} #map{height:560px} .num{background:#f59e0b;border:2px solid #fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:700;font-size:12px}</style>",
+          "  <div class=\"bar\"><b id=\"cost\"></b> &nbsp; <span id=\"info\"></span></div>",
+          "  <div id=\"map\"></div>",
+          "  <script>",
+          "    pm.getData((err, d) => {",
+          "      const p = d.plan, f = p.fuel_summary;",
+          "      document.getElementById('cost').textContent = 'Total fuel cost $' + f.total_fuel_cost.toFixed(2);",
+          "      document.getElementById('info').textContent = `${p.route.distance_miles} mi · ${p.route.duration_text} · ${f.number_of_stops} stops · ${p.meta.external_api_calls} external call(s)`;",
+          "      const map = L.map('map');",
+          "      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap'}).addTo(map);",
+          "      const line = L.polyline(p.route.geometry.coordinates.map(c => [c[1], c[0]]), {color: '#2563eb', weight: 4}).addTo(map);",
+          "      L.circleMarker([p.start.latitude, p.start.longitude], {radius: 8, color: '#fff', fillColor: '#16a34a', fillOpacity: 1}).bindTooltip('Start: ' + p.start.name).addTo(map);",
+          "      L.circleMarker([p.finish.latitude, p.finish.longitude], {radius: 8, color: '#fff', fillColor: '#dc2626', fillOpacity: 1}).bindTooltip('Finish: ' + p.finish.name).addTo(map);",
+          "      p.fuel_stops.forEach(s => L.marker([s.station.latitude, s.station.longitude], {icon: L.divIcon({className: '', html: `<div class=num>${s.stop_number}</div>`, iconSize: [24, 24]})})",
+          "        .bindPopup(`<b>${s.station.name}</b><br>${s.station.city}, ${s.station.state}<br>$${s.price_per_gallon}/gal · ${s.gallons_purchased} gal · <b>$${s.cost}</b>`).addTo(map));",
+          "      map.fitBounds(line.getBounds(), {padding: [20, 20]});",
+          "    });",
+          "  </script>`;",
+          "  pm.visualizer.set(template, { plan: data });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Plan trip - New York to Los Angeles (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Los Angeles, CA\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/v1/route-plan/", "host": ["{{baseUrl}}"], "path": ["api", "v1", "route-plan", ""] },
+        "description": "Default 'balanced' strategy. Check `meta.external_api_calls` (1) and open the Visualize tab."
+      }
+    },
+    {
+      "name": "2. Same trip again (served from cache: 0 external calls)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Los Angeles, CA\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/v1/route-plan/", "host": ["{{baseUrl}}"], "path": ["api", "v1", "route-plan", ""] }
+      }
+    },
+    {
+      "name": "3. Cheapest strategy (absolute minimum $)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Los Angeles, CA\",\n  \"strategy\": \"cheapest\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/v1/route-plan/", "host": ["{{baseUrl}}"], "path": ["api", "v1", "route-plan", ""] }
+      }
+    },
+    {
+      "name": "4. Plan trip via GET - Seattle to Miami",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/route-plan/?start=Seattle, WA&finish=Miami, FL",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "route-plan", ""],
+          "query": [{ "key": "start", "value": "Seattle, WA" }, { "key": "finish", "value": "Miami, FL" }]
+        }
+      }
+    },
+    {
+      "name": "5. ZIP code + coordinates, half tank",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"start\": \"94103\",\n  \"finish\": \"39.7392,-104.9903\",\n  \"start_fuel_percent\": 50\n}" },
+        "url": { "raw": "{{baseUrl}}/api/v1/route-plan/", "host": ["{{baseUrl}}"], "path": ["api", "v1", "route-plan", ""] }
+      }
+    },
+    {
+      "name": "6. Street address (geocoded via Nominatim)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"start\": \"233 S Wacker Dr, Chicago, IL\",\n  \"finish\": \"Austin, TX\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/v1/route-plan/", "host": ["{{baseUrl}}"], "path": ["api", "v1", "route-plan", ""] }
+      }
+    },
+    {
+      "name": "7. Get trip by id",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/v1/trips/{{tripId}}/", "host": ["{{baseUrl}}"], "path": ["api", "v1", "trips", "{{tripId}}", ""] }
+      }
+    },
+    {
+      "name": "8. Trip as GeoJSON (paste into geojson.io)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trips/{{tripId}}/geojson/?corridor=1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trips", "{{tripId}}", "geojson", ""],
+          "query": [{ "key": "corridor", "value": "1" }]
+        }
+      }
+    },
+    {
+      "name": "Error - location outside USA (422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"start\": \"Toronto, ON\",\n  \"finish\": \"Austin, TX\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/v1/route-plan/", "host": ["{{baseUrl}}"], "path": ["api", "v1", "route-plan", ""] }
+      }
+    },
+    {
+      "name": "Error - validation (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"start\": \"Dallas, TX\",\n  \"start_fuel_percent\": 150\n}" },
+        "url": { "raw": "{{baseUrl}}/api/v1/route-plan/", "host": ["{{baseUrl}}"], "path": ["api", "v1", "route-plan", ""] }
+      }
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/v1/health/", "host": ["{{baseUrl}}"], "path": ["api", "v1", "health", ""] }
+      }
+    }
+  ]
+}

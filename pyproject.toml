@@ -1,0 +1,17 @@
+[project]
+name = "fuel-route-planner"
+version = "1.0.0"
+description = "Django API that plans US driving routes with cost-optimal fuel stops."
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "SIM", "RUF"]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]

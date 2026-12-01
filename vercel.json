@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    {
+      "src": "config/wsgi.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxLambdaSize": "250mb",
+        "includeFiles": ["data/**", "apps/**/templates/**"]
+      }
+    }
+  ],
+  "routes": [{ "src": "/(.*)", "dest": "config/wsgi.py" }]
+}

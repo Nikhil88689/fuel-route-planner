@@ -1,0 +1,145 @@
+state,city,lat,lon,source
+AL,Eastaboga,33.60594,-86.02136,nominatim
+AL,Fackler,34.79258,-85.90998,nominatim
+AL,Hope Hull,32.26986,-86.35719,nominatim
+AL,Irvington,30.50686,-88.23389,nominatim
+AL,Knoxville,33.59177,-85.89719,nominatim
+AR,Hot Springs National Park,34.52907,-93.03014,nominatim
+AR,West Helena,34.54401,-90.64262,nominatim
+AZ,Willow Beach,35.86978,-114.66007,nominatim
+CO,Canon City,38.44225,-105.23488,nominatim
+CO,Dumont,39.76469,-105.60034,nominatim
+CT,Milldale,41.56614,-72.89997,nominatim
+FL,Baker,30.79723,-86.68169,nominatim
+FL,Mc Alpin,30.13963,-82.94406,nominatim
+FL,Saint Johns,29.90323,-81.41455,nominatim
+FL,Summerfield,29.00859,-82.03481,nominatim
+FL,Youngstown,30.36436,-85.43826,nominatim
+GA,Ellabell,32.12354,-81.48567,nominatim
+GA,Ellenwood,33.61011,-84.28798,nominatim
+GA,Fortson,33.37789,-84.28881,nominatim
+GA,Midland,32.57486,-84.82715,nominatim
+GA,Rabun Gap,34.95721,-83.38645,nominatim
+GA,Rising Fawn,34.76008,-85.53108,nominatim
+IL,Edwards,40.74587,-89.74427,nominatim
+IN,Grovertown,41.37504,-86.50473,nominatim
+IN,Saint Croix,38.22395,-86.58634,nominatim
+KY,Glendale,37.60173,-85.90552,nominatim
+KY,Isom,37.18788,-82.89877,nominatim
+KY,Middlesboro,36.60730,-83.71433,nominatim
+KY,Pendleton,38.46229,-85.30357,nominatim
+KY,Tollesboro,38.55952,-83.57603,nominatim
+KY,Waddy,38.13702,-85.07440,nominatim
+LA,Bethany,32.37377,-94.03796,nominatim
+MA,Bridgewater,41.99022,-70.97544,nominatim
+MA,Newton Lower Falls,42.32580,-71.25634,nominatim
+MA,North Billerica,42.58526,-71.28776,nominatim
+MA,North Oxford,42.15009,-71.86841,nominatim
+MD,Curtis Bay,39.22522,-76.59003,nominatim
+MD,Hunt Valley,39.49226,-76.65895,nominatim
+MD,Millersville,39.05955,-76.64802,nominatim
+MD,Newburg,38.37735,-76.95331,nominatim
+MD,Nottingham,39.36400,-76.45218,nominatim
+MD,Westover,38.12401,-75.70632,nominatim
+MI,Middleton,43.18337,-84.70889,nominatim
+MI,New Boston,42.16254,-83.40299,nominatim
+MI,Newport,42.00227,-83.30854,nominatim
+MI,Ottawa Lake,41.76415,-83.74939,nominatim
+MI,Sawyer,41.88532,-86.58947,nominatim
+MI,Smiths Creek,42.91392,-82.60381,nominatim
+MO,Bois D Arc,37.25644,-93.50770,nominatim
+MO,Ridgedale,36.50395,-93.22379,nominatim
+MS,Belden,34.31038,-88.78839,nominatim
+MS,Lawrence,32.32514,-89.23284,nominatim
+MT,Milltown,46.87130,-113.88172,nominatim
+NC,Candler,35.54444,-82.68380,nominatim
+NC,Hamptonville,36.09847,-80.76035,nominatim
+NC,Linwood,35.75069,-80.31783,nominatim
+NC,Supply,34.01767,-78.26750,nominatim
+NC,Winnabow,34.14934,-78.09360,nominatim
+ND,Grassy Butte,47.39251,-103.24797,nominatim
+NH,West Chesterfield,42.90425,-72.51564,nominatim
+NJ,Elizabethport,40.65010,-74.18709,nominatim
+NJ,Monroe Township,40.33576,-74.43345,nominatim
+NM,Casa Blanca,35.04632,-107.47139,nominatim
+NM,Clines Corners,35.00950,-105.66918,nominatim
+NM,Pueblo Of Acoma,34.89606,-107.58197,nominatim
+NM,Tinnie,33.37056,-105.22637,nominatim
+NV,Carson City,39.16633,-119.76704,nominatim
+NV,Jean,35.77886,-115.32438,nominatim
+NV,Moapa,36.66736,-114.58498,nominatim
+NY,Castle Creek,42.22758,-75.91825,nominatim
+NY,Gansevoort,43.19621,-73.65140,nominatim
+NY,Glenmont,42.60480,-73.76957,nominatim
+NY,Harpursville,42.17841,-75.62463,nominatim
+NY,Hogansburg,44.97394,-74.66324,nominatim
+NY,Irving,42.56756,-79.11282,nominatim
+NY,New Hampton,41.40987,-74.41174,nominatim
+NY,West Coxsackie,42.36064,-73.81679,nominatim
+OH,Alvada,41.05033,-83.40187,nominatim
+OH,Diamond,41.09895,-81.02287,nominatim
+OH,North Jackson,41.10013,-80.85717,nominatim
+OK,Pryor,36.30843,-95.31691,nominatim
+OK,S Coffeyville,36.99452,-95.62026,nominatim
+PA,Blakeslee,41.09251,-75.59267,nominatim
+PA,Breezewood,39.99901,-78.24042,nominatim
+PA,Brogue,39.87235,-76.48464,nominatim
+PA,Drums,41.01814,-75.99493,nominatim
+PA,Etters,40.22459,-76.89808,nominatim
+PA,Feasterville Trevose,40.14841,-74.99347,nominatim
+PA,Greentown,41.32176,-75.30546,nominatim
+PA,Lake Ariel,41.45397,-75.38268,nominatim
+PA,Middlebury Center,41.84368,-77.27442,nominatim
+PA,Monroeton,41.71258,-76.47466,nominatim
+PA,Tafton,41.40453,-75.18295,nominatim
+PA,Waterfall,40.12758,-78.06278,nominatim
+SC,Johns Island,32.70240,-80.04815,nominatim
+SC,Leesville,33.91653,-81.51344,nominatim
+SC,Longs,33.93853,-78.73305,nominatim
+SC,Round O,32.93712,-80.54094,nominatim
+SC,Townville,34.56371,-82.89848,nominatim
+TN,Antioch,36.06006,-86.67222,nominatim
+TN,Cedar Grove,36.25172,-86.52777,nominatim
+TN,Denmark,35.53285,-89.00395,nominatim
+TN,Hartford,35.81676,-83.14321,nominatim
+TN,Heiskell,36.08182,-84.05398,nominatim
+TN,Hurricane Mills,35.97117,-87.78197,nominatim
+TN,Joelton,36.31311,-86.86528,nominatim
+TN,Kodak,35.97453,-83.62684,nominatim
+TN,Pioneer,36.41758,-84.31410,nominatim
+TX,Chappell Hill,30.14153,-96.25672,nominatim
+TX,Hankamer,29.85828,-94.62686,nominatim
+TX,Lenorah,32.30456,-101.87625,nominatim
+TX,Maxwell,29.88190,-97.79564,nominatim
+TX,Orla,31.82501,-103.90901,nominatim
+TX,Pecos,31.42541,-103.49529,nominatim
+TX,Prairie Hill,30.24882,-96.37719,nominatim
+TX,Roans Prairie,30.58365,-95.94332,nominatim
+TX,Wall,31.37435,-100.30366,nominatim
+UT,Magna,40.70316,-112.08165,nominatim
+VA,Chesterfield,37.37779,-77.50467,nominatim
+VA,Clear Brook,39.25649,-78.09611,nominatim
+VA,Cross Junction,39.32038,-78.29334,nominatim
+VA,Doswell,37.86014,-77.46415,nominatim
+VA,Gladstone,37.54681,-78.84946,nominatim
+VA,Gum Spring,37.77553,-77.89681,nominatim
+VA,Henrico,37.62948,-77.51890,nominatim
+VA,Lambsburg,36.58541,-80.76118,nominatim
+VA,Lanexa,37.42376,-76.90108,nominatim
+VA,Providence Forge,37.44243,-77.04396,nominatim
+VA,Quinton,37.53279,-77.11544,nominatim
+VA,Raphine,37.93735,-79.23281,nominatim
+VA,Rockville,37.72598,-77.67832,nominatim
+VA,Rosedale,36.95928,-81.93124,nominatim
+VA,Ruther Glen,37.94088,-77.46186,nominatim
+VA,Skippers,36.61182,-77.54665,nominatim
+VA,Townsend,37.18498,-75.95847,nominatim
+VA,Troy,37.95097,-78.24639,nominatim
+VA,Woodford,38.11319,-77.40887,nominatim
+WI,Colgate,43.19283,-88.20677,nominatim
+WI,Franksville,42.76002,-87.91341,nominatim
+WI,Larsen,44.19165,-88.62400,nominatim
+WV,Ivydale,38.31010,-81.70457,nominatim
+WV,Kearneysville,39.38816,-77.88555,nominatim
+WV,Mount Nebo,39.60230,-79.70783,nominatim
+WV,Teays,38.44176,-81.95291,nominatim

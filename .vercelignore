@@ -1,0 +1,16 @@
+.venv
+venv
+__pycache__
+*.pyc
+db.sqlite3
+staticfiles
+.ruff_cache
+.github
+.env
+docs
+postman
+tests
+docker
+Dockerfile
+docker-compose.yml
+LOOM_DEMO_SCRIPT.md

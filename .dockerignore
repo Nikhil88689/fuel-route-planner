@@ -1,0 +1,10 @@
+.venv
+venv
+__pycache__
+*.pyc
+db.sqlite3
+staticfiles
+.git
+.ruff_cache
+.env
+LOOM_DEMO_SCRIPT.md
