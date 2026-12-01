@@ -109,8 +109,10 @@
 (() => {
   const API = "{% url 'route-plan' %}";
   const map = L.map("map", { preferCanvas: true, zoomSnap: 0.25 }).setView([39.5, -98.35], 4);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 18, attribution: "&copy; OpenStreetMap contributors · Routing: OSRM"
+  // OSM's tile policy requires a Referer header, so tile requests always send our origin.
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18, referrerPolicy: "strict-origin-when-cross-origin",
+    attribution: "&copy; OpenStreetMap contributors · Routing: OSRM"
   }).addTo(map);
 
   // Stations considered render in a pane *below* the route line so they never hide it.

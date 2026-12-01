@@ -51,6 +51,10 @@ CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS", "https://*.vercel
 # database lives in ephemeral storage, e.g. /tmp on Vercel). Takes ~3 s, fully offline.
 AUTO_BOOTSTRAP_DATABASE = env_bool("AUTO_BOOTSTRAP_DATABASE", ON_VERCEL)
 
+# Django's default ("same-origin") strips the Referer from cross-site requests, and the
+# OpenStreetMap tile servers block requests without one. Send just our origin instead.
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
 if ON_VERCEL:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     WHITENOISE_USE_FINDERS = True  # serve admin/DRF static files without a collectstatic step
