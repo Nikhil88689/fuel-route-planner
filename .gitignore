@@ -24,3 +24,6 @@ Thumbs.db
 # Personal notes (not part of the submission)
 LOOM_DEMO_SCRIPT.md
 .vercel
+
+.vercel
+.env*
